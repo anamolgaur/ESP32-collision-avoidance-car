@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Troubleshooting | ESP32 Collision-Avoidance Car</title>
+<meta name="description" content="What to check when the ESP32 robot car misbehaves."><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Troubleshooting | ESP32 Collision-Avoidance Car"><meta property="og:description" content="What to check when the ESP32 robot car misbehaves."><meta property="og:image" content="/assets/img/share.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"></head>
+<body><header class="bar" id="bar"><div class="bin"><a class="brand" href="/"><img src="/assets/favicon.svg" alt="">ESP32 Collision-Avoidance Car</a><button class="menu" type="button" onclick="document.getElementById('bar').classList.toggle('open')">Menu</button><nav aria-label="Main"><a href="/">Project</a><a href="/how-it-works/">How it works</a><a href="/parts/">Parts</a><a href="/wiring/">Wiring</a><a href="/build/">Build</a><a href="/code/">Code</a><a href="/troubleshooting/" aria-current="page">Fixes</a><a href="/simulator/">Simulator</a><a href="/progress/">Log</a><a href="/about/">About</a></nav></div></header>
+<div class="wrap"><div class="content"><article>
+<div class="crumb">Build it</div><h1>Troubleshooting</h1>
+<p class="lede">Find what the car is doing and work down that list. Switch off before you move any wire.</p>
+<h2>Nothing happens and no lights come on</h2><ul><li>Check the cells are charged and the right way round.</li><li>Check the switch is on and wire 6 is firmly in the +12V screw.</li><li>Check the 5V-EN cap is on the driver. Without it the ESP32 gets no power.</li></ul>
+<h2>The ESP32 light is on but the wheels don&#39;t move</h2><ul><li>Check wires 12 to 15 are in the right holes.</li><li>Check the ENA and ENB caps are on.</li><li>Charge the cells.</li></ul>
+<h2>One wheel goes the wrong way</h2><p>Switch off and swap that motor&#39;s two wires at the driver.</p>
+<h2>Both wheels go backwards</h2><p>Swap the wires on both motors. You can also swap OUT1 with OUT2 and OUT3 with OUT4.</p>
+<h2>It never stops, or it beeps all the time</h2><ul><li>Check the Trig and Echo wires and the two resistors.</li><li>Open the Serial Monitor at 115200. A reading of <code>999</code> means no echo is coming back. Very small numbers mean the sensor sees something right in front of it.</li></ul>
+<h2>It restarts when the motors start</h2><p>The cells are low. A weak battery sags when the motors pull current, so charge them.</p>
+<h2>It turns too soon or too late</h2><p>Change <code>STOP_DISTANCE_CM</code> in <a href="/code/">the code</a>.</p>
+<h2>The upload fails</h2><ul><li>Try another USB-C cable, since some only charge.</li><li>Install the CH340 driver if no port appears.</li><li>Hold the BOOT button when the IDE says "Connecting...".</li><li>Take the battery out while the USB cable is in.</li></ul>
+<h2>Something smells hot</h2><div class="box warn"><b class="t">Switch off and unplug</b><p>Take the cells out and let everything cool. Find the cause before you try again.</p></div>
+<div class="pn"><span><a href="/code/">&larr; The code</a></span><span><a href="/progress/">Progress &rarr;</a></span></div></article></div></div>
+<footer>Open source under the MIT licence. A personal project, shared as it is. Nobody has safety-tested it, so have someone experienced look over the wiring before you power it. <a href="https://github.com/anamolgaur/ESP32-collision-avoidance-car">Source on GitHub</a>.</footer>
+</body></html>

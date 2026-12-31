@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>ESP32 collision-avoiding robot car</title>
+<meta name="description" content="A beginner build guide for an ESP32 robot car that avoids obstacles: parts list, wiring, code, 3D simulator and troubleshooting."><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="ESP32 collision-avoiding robot car"><meta property="og:description" content="A beginner build guide for an ESP32 robot car that avoids obstacles: parts list, wiring, code, 3D simulator and troubleshooting."><meta property="og:image" content="/assets/img/share.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"></head>
+<body><header class="bar" id="bar"><div class="bin"><a class="brand" href="/"><img src="/assets/favicon.svg" alt="">ESP32 Collision-Avoidance Car</a><button class="menu" type="button" onclick="document.getElementById('bar').classList.toggle('open')">Menu</button><nav aria-label="Main"><a href="/" aria-current="page">Project</a><a href="/how-it-works/">How it works</a><a href="/parts/">Parts</a><a href="/wiring/">Wiring</a><a href="/build/">Build</a><a href="/code/">Code</a><a href="/troubleshooting/">Fixes</a><a href="/simulator/">Simulator</a><a href="/progress/">Log</a><a href="/about/">About</a></nav></div></header>
+<div class="wrap"><div class="content two"><article>
+<h1>ESP32 Collision-Avoidance Car</h1>
+<p class="by">by anamol &middot; updated 31 December 2026 &middot; open source, MIT licence</p>
+<p class="lede">A small two-wheeled car with an ESP32 on a breadboard. An ultrasonic sensor looks ahead, and when something is closer than 20 cm the car beeps, backs up and turns right. This site has the parts, every wire, the code and a 3D model you can take apart. I wrote it so that someone new to robots could build the same car.</p>
+<p><a class="btn" href="/build/">Start the build guide</a><a class="btn alt" href="/simulator/">Open the 3D simulator</a></p>
+<h2>About the developer</h2>
+<p>I&#39;m Anamol. I built this car on my own in September. I can code a bit, and hardware is the newer part for me. Later it stopped working, so I took it apart to find the fault, and now I&#39;m rebuilding it.</p>
+<p>While doing that I wrote down what each part does, which wire goes where and what to check when it acts up, so a beginner could follow along. Claude, an AI assistant, helped me write the guide and the code and build the simulator. The car, the parts and what it should do are my choices. I&#39;m also designing a six-axis arm called <a href="https://github.com/anamolgaur/Grievous-6-axis-Robotic-Arm">Grievous</a>.</p>
+<figure><video src="/assets/video/hero.mp4" poster="/assets/img/hero.jpg" width="1280" height="800" autoplay muted loop playsinline preload="metadata" aria-label="Slow turn-around view of the robot car"></video><figcaption>A film of the 3D model. I&#39;ll add photos of the real car once it&#39;s rebuilt.</figcaption></figure>
+<div class="box warn"><b class="t">Status</b><p>The car is in pieces and I haven&#39;t tested it since I took it apart. The code hasn&#39;t run on the rebuilt car yet.</p></div>
+<h2>Details</h2>
+<ul>
+<li><a href="/how-it-works/">How it works</a>: the ideas behind the car, in plain words.</li>
+<li><a href="/parts/">Parts list</a>: everything to buy, with prices in rupees and shop links.</li>
+<li><a href="/wiring/">Wiring</a>: a diagram, all 23 wires and what each ESP32 pin does.</li>
+<li><a href="/build/">Build guide</a>: 19 short steps, from the bare plate to a car that drives.</li>
+<li><a href="/code/">The code</a>: the full Arduino sketch and the numbers you can change.</li>
+<li><a href="/troubleshooting/">Troubleshooting</a>: what to check when it misbehaves.</li>
+<li><a href="/simulator/">3D simulator</a>: the car at real size. Pull it apart and click any part or wire.</li>
+<li><a href="/manual/collision-avoidance-car-manual.pdf">The manual (PDF)</a>: the whole guide in one printable file.</li>
+</ul>
+<h2>The car at a glance</h2>
+<dl class="facts">
+<dt>Brain</dt><dd>ESP32 DevKit, 30 pins, USB-C</dd>
+<dt>Eyes</dt><dd>HC-SR04 ultrasonic distance sensor</dd>
+<dt>Legs</dt><dd>Two yellow TT gear motors on an L298N driver board</dd>
+<dt>Power</dt><dd>Two 18650 cells, 7.4 V</dd>
+<dt>Voice</dt><dd>One 5 V active buzzer</dd>
+<dt>Cost</dt><dd>About ₹1,043 without the ESP32, at December 2026 prices</dd>
+</dl>
+<h2>Project log</h2>
+<p id="homestatus" class="status">Taken apart and being rebuilt. I haven&#39;t tested it again yet.</p>
+<ul class="log" id="homelog">
+<li><time>31 Dec 2026</time><span>Put this website together.</span></li>
+<li><time>30 Dec 2026</time><span>Made a real-size 3D model with all 23 wires.</span></li>
+<li><time>16 Dec 2026</time><span>Took the car apart and wrote a rebuild guide and the code.</span></li>
+<li><time>Sep 2026</time><span>Built the car on my own.</span></li>
+</ul>
+<script src="/assets/home.js"></script>
+<p><a href="/progress/">Full log</a></p>
+<p>Read the <a href="/parts/#safety">battery safety notes</a> before you touch the cells. Lithium cells can hurt you if you handle them carelessly.</p>
+<div class="pn"><span></span><span><a href="/how-it-works/">How it works &rarr;</a></span></div></article><div class="aside">
+<div><h3>Components</h3><ul><li>ESP32 DevKit, 30 pins</li><li>L298N motor driver</li><li>HC-SR04 sensor</li><li>2 x yellow TT motor</li><li>2 x 18650 cell and holder</li><li>5 V active buzzer</li><li>2 half breadboards</li><li>1 kΩ and 2 kΩ resistors</li></ul></div>
+<div><h3>Tags</h3><span class="tag">esp32</span><span class="tag">robot car</span><span class="tag">arduino</span><span class="tag">ultrasonic</span><span class="tag">beginner</span></div>
+<div><h3>Owner</h3><a href="https://github.com/anamolgaur">anamolgaur</a> on GitHub</div>
+<div><h3>Links</h3><ul><li><a href="/simulator/">3D simulator</a></li><li><a href="/manual/collision-avoidance-car-manual.pdf">Manual (PDF)</a></li><li><a href="/assets/collision_avoidance_car.ino" download>Code (.ino)</a></li><li><a href="{GH}">Source on GitHub</a></li></ul></div>
+</div></div></div>
+<footer>Open source under the MIT licence. A personal project, shared as it is. Nobody has safety-tested it, so have someone experienced look over the wiring before you power it. <a href="https://github.com/anamolgaur/ESP32-collision-avoidance-car">Source on GitHub</a>.</footer>
+</body></html>

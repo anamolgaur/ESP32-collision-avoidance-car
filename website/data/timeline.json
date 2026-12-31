@@ -1,0 +1,49 @@
+{
+  "note": "Edit this file to update the Progress page. state is done, now or next. Add \"image\": \"/assets/photos/name.jpg\" and \"alt\" to show a photo.",
+  "updated": "2026-12-31",
+  "status": "Taken apart and being rebuilt. I haven't tested it again yet.",
+  "steps": [
+    {
+      "state": "done",
+      "date": "2026-09-01",
+      "title": "Built the car on my own",
+      "text": "I built the first version in September, with an ESP32, an ultrasonic sensor and two motors."
+    },
+    {
+      "state": "done",
+      "date": "2026-12-16",
+      "title": "Took the car apart",
+      "text": "The car stopped working, so I took it apart to look for the fault. I haven't found it yet."
+    },
+    {
+      "state": "done",
+      "date": "2026-12-16",
+      "title": "Wrote a rebuild guide and the code",
+      "text": "I wrote a wiring guide and an Arduino sketch from a video of the car in pieces."
+    },
+    {
+      "state": "done",
+      "date": "2026-12-30",
+      "title": "Made a 3D model",
+      "text": "A real-size model with 23 numbered wires, a parts list and build steps, so I can rebuild the car part by part."
+    },
+    {
+      "state": "done",
+      "date": "2026-12-31",
+      "title": "Put this website together",
+      "text": "The guide, parts list, code and simulator now live in one place."
+    },
+    {
+      "state": "now",
+      "date": "",
+      "title": "Rebuilding the real car",
+      "text": "I'm putting the car back together with this guide to find what was wrong. Photos will go here."
+    },
+    {
+      "state": "next",
+      "date": "",
+      "title": "Testing the code on the car",
+      "text": "Next I'll upload the sketch, run it on the floor and fix whatever is off."
+    }
+  ]
+}

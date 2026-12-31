@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>How it works | ESP32 Collision-Avoidance Car</title>
+<meta name="description" content="How the ultrasonic robot car measures distance, decides and drives, explained for beginners."><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="How it works | ESP32 Collision-Avoidance Car"><meta property="og:description" content="How the ultrasonic robot car measures distance, decides and drives, explained for beginners."><meta property="og:image" content="/assets/img/share.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"></head>
+<body><header class="bar" id="bar"><div class="bin"><a class="brand" href="/"><img src="/assets/favicon.svg" alt="">ESP32 Collision-Avoidance Car</a><button class="menu" type="button" onclick="document.getElementById('bar').classList.toggle('open')">Menu</button><nav aria-label="Main"><a href="/">Project</a><a href="/how-it-works/" aria-current="page">How it works</a><a href="/parts/">Parts</a><a href="/wiring/">Wiring</a><a href="/build/">Build</a><a href="/code/">Code</a><a href="/troubleshooting/">Fixes</a><a href="/simulator/">Simulator</a><a href="/progress/">Log</a><a href="/about/">About</a></nav></div></header>
+<div class="wrap"><div class="content"><article>
+<div class="crumb">Start</div><h1>How it works</h1>
+<p class="lede">The car repeats one loop: measure the distance ahead, decide, move. Here is each step.</p>
+<h2>Measuring distance with sound</h2>
+<p>The HC-SR04 has two round "eyes". One is a tiny speaker and the other is a tiny microphone. The ESP32 sends a 10-microsecond pulse to the Trig pin. The speaker then sends out a burst of ultrasound you can&#39;t hear, and it bounces off whatever is in front.</p>
+<p>When the echo comes back, the sensor holds its Echo pin high for exactly as long as the sound took to go there and back. The ESP32 times that with <code>pulseIn</code>. Sound travels about 343 metres per second, which is 0.0343 centimetres per microsecond. The trip is there and back, so:</p>
+<pre><code>distance in cm = echo time in microseconds ÷ 58</code></pre>
+<p>If no echo arrives within 30 milliseconds, the code reports 999, meaning nothing is in front.</p>
+<h2>Deciding</h2>
+<p>If the distance is more than 20 cm, the car drives forward. Otherwise it stops, beeps, reverses for 0.4 seconds, turns right for 0.45 seconds and carries on. Those numbers sit at the top of <a href="/code/">the code</a>, so you can change them.</p>
+<h2>Moving: the motor driver</h2>
+<p>An ESP32 pin can only supply a few milliamps, and a motor wants hundreds. So the ESP32 doesn&#39;t power the motors. It tells an L298N motor driver what to do, and the driver switches the battery&#39;s power to the motors.</p>
+<p>The driver has four control inputs, IN1 to IN4, two for each motor. For one motor:</p>
+<table><thead><tr><th>IN1</th><th>IN2</th><th>Motor</th></tr></thead><tbody><tr><td>HIGH</td><td>LOW</td><td>Spins one way (forward)</td></tr><tr><td>LOW</td><td>HIGH</td><td>Spins the other way (backward)</td></tr><tr><td>LOW</td><td>LOW</td><td>Stopped</td></tr></tbody></table>
+<p>To turn right, the left wheel goes forward and the right wheel goes backward, so the car spins on the spot.</p>
+<h2>Two voltages and two resistors</h2>
+<p>The two 18650 cells give about 7.4 V, which suits the motors. The ESP32 is fussier. It wants 5 V into its VIN pin, taken from the driver&#39;s regulated output, and its own pins work at 3.3 V.</p>
+<p>The sensor runs on 5 V, so its Echo pin answers with 5 V. That is too much for an ESP32 pin. A 1 kΩ and a 2 kΩ resistor split it down:</p>
+<pre><code>3.3 V = 5 V × 2 kΩ ÷ (1 kΩ + 2 kΩ)</code></pre>
+<p>The wire from the point between the two resistors goes to the ESP32, so the ESP32 only sees about 3.3 V.</p>
+<div class="box warn"><b class="t">Never do this</b><p>Don&#39;t connect the battery, or the driver&#39;s +12V screw, to the ESP32. 7.4 V would destroy it.</p></div>
+<h2>The power path</h2>
+<pre><code>Battery (7.4 V) → switch → driver +12V → motors
+                         ↘ driver 5 V regulator → ESP32 VIN → ESP32 3.3 V regulator
+                                                ↘ sensor, buzzer</code></pre>
+<p>Every ground is tied together: battery minus, driver GND, ESP32 GND and sensor GND. Without a shared ground the signals have nothing to measure against and the car does nothing.</p>
+<div class="pn"><span><a href="/">&larr; Overview</a></span><span><a href="/parts/">Parts list &rarr;</a></span></div></article></div></div>
+<footer>Open source under the MIT licence. A personal project, shared as it is. Nobody has safety-tested it, so have someone experienced look over the wiring before you power it. <a href="https://github.com/anamolgaur/ESP32-collision-avoidance-car">Source on GitHub</a>.</footer>
+</body></html>

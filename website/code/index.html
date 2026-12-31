@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The code | ESP32 Collision-Avoidance Car</title>
+<meta name="description" content="The full Arduino code for the ESP32 obstacle-avoiding car, explained for beginners."><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="The code | ESP32 Collision-Avoidance Car"><meta property="og:description" content="The full Arduino code for the ESP32 obstacle-avoiding car, explained for beginners."><meta property="og:image" content="/assets/img/share.jpg">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/site.css"></head>
+<body><header class="bar" id="bar"><div class="bin"><a class="brand" href="/"><img src="/assets/favicon.svg" alt="">ESP32 Collision-Avoidance Car</a><button class="menu" type="button" onclick="document.getElementById('bar').classList.toggle('open')">Menu</button><nav aria-label="Main"><a href="/">Project</a><a href="/how-it-works/">How it works</a><a href="/parts/">Parts</a><a href="/wiring/">Wiring</a><a href="/build/">Build</a><a href="/code/" aria-current="page">Code</a><a href="/troubleshooting/">Fixes</a><a href="/simulator/">Simulator</a><a href="/progress/">Log</a><a href="/about/">About</a></nav></div></header>
+<div class="wrap"><div class="content"><article>
+<div class="crumb">Build it</div><h1>The code</h1>
+<p class="lede">The whole thing is one Arduino sketch of about 100 lines. It reads the distance, then either drives or turns away.</p>
+<div class="box warn"><b class="t">Not run on the real car yet</b><p>I wrote this for the pins on the <a href="/wiring/">wiring page</a>, but I haven&#39;t run it on the car. If it does something odd, check the wiring first, then the numbers below.</p></div>
+<h2>Set up the Arduino IDE once</h2>
+<ol><li>Install the free <a href="https://www.arduino.cc/en/software">Arduino IDE</a>.</li><li>Open Tools, then Board, then Boards Manager. Search for esp32 by Espressif Systems and install it.</li><li>Under Tools, then Board, choose ESP32 Dev Module.</li></ol>
+<h2>The sketch</h2>
+<div class="codebox"><button type="button" id="copy">Copy</button><pre><code id="src">/*
+  Collision-avoidance car
+  Parts: ESP32 DevKit (30 pin), L298N motor driver, HC-SR04 distance sensor,
+         active buzzer, 2 motors, 2 x 18650 batteries.
+
+  What it does:
+  - Drives forward.
+  - If something is closer than 20 cm, it beeps, backs up a little,
+    turns right, and then drives on.
+
+  You only need to change the numbers in &quot;Settings you can change&quot;.
+*/
+
+// ----- Pins (these match the wiring diagram) -----
+const int IN1 = 33;    // L298N IN1  (left motor)
+const int IN2 = 25;    // L298N IN2  (left motor)
+const int IN3 = 26;    // L298N IN3  (right motor)
+const int IN4 = 27;    // L298N IN4  (right motor)
+const int TRIG = 5;    // HC-SR04 Trig
+const int ECHO = 18;   // HC-SR04 Echo (through the two resistors)
+const int BUZZER = 4;  // buzzer + leg
+
+// ----- Settings you can change -----
+const int STOP_DISTANCE_CM = 20;  // how close something can get before the car turns away
+const int BACK_UP_MS = 400;       // how long it reverses (milliseconds)
+const int TURN_MS = 450;          // how long it turns (milliseconds)
+
+void setup() {
+  Serial.begin(115200);
+
+  pinMode(IN1, OUTPUT);
+  pinMode(IN2, OUTPUT);
+  pinMode(IN3, OUTPUT);
+  pinMode(IN4, OUTPUT);
+  pinMode(TRIG, OUTPUT);
+  pinMode(ECHO, INPUT);
+  pinMode(BUZZER, OUTPUT);
+
+  stopCar();
+  beep(100);     // one short beep means &quot;I&#x27;m ready&quot;
+  delay(2000);   // 2 seconds to put the car on the floor
+}
+
+void loop() {
+  int distance = readDistanceCm();
+  Serial.print(&quot;Distance: &quot;);
+  Serial.print(distance);
+  Serial.println(&quot; cm&quot;);
+
+  if (distance &gt; STOP_DISTANCE_CM) {
+    forward();
+  } else {
+    stopCar();
+    beep(150);
+    backward();
+    delay(BACK_UP_MS);
+    turnRight();
+    delay(TURN_MS);
+    stopCar();
+    delay(100);
+  }
+
+  delay(60);
+}
+
+// Sends a sound pulse and times the echo. Returns the distance in cm.
+int readDistanceCm() {
+  digitalWrite(TRIG, LOW);
+  delayMicroseconds(2);
+  digitalWrite(TRIG, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+
+  unsigned long echoTime = pulseIn(ECHO, HIGH, 30000);  // give up after 30 ms
+  if (echoTime == 0) {
+    return 999;  // no echo came back: nothing in front
+  }
+  return echoTime / 58;  // microseconds to centimetres
+}
+
+// HIGH/LOW for IN1, IN2, IN3, IN4
+void setMotors(int a, int b, int c, int d) {
+  digitalWrite(IN1, a);
+  digitalWrite(IN2, b);
+  digitalWrite(IN3, c);
+  digitalWrite(IN4, d);
+}
+
+void forward()   { setMotors(HIGH, LOW, HIGH, LOW); }
+void backward()  { setMotors(LOW, HIGH, LOW, HIGH); }
+void turnRight() { setMotors(HIGH, LOW, LOW, HIGH); }  // left wheel forward, right wheel back
+void stopCar()   { setMotors(LOW, LOW, LOW, LOW); }
+
+void beep(int ms) {
+  digitalWrite(BUZZER, HIGH);
+  delay(ms);
+  digitalWrite(BUZZER, LOW);
+}
+</code></pre></div>
+<p>You can <a href="/assets/collision_avoidance_car.ino" download>download the .ino file</a>, or find it in the repository under <code>firmware/collision_avoidance_car</code>.</p>
+<h2>What each part does</h2>
+<dl class="facts"><dt><code>setup()</code></dt><dd>Runs once. It sets the pins, stops the car, gives one short beep and waits 2 seconds so you can put the car down.</dd>
+<dt><code>loop()</code></dt><dd>Runs forever. It measures, prints the distance, then drives or turns away.</dd>
+<dt><code>readDistanceCm()</code></dt><dd>Sends the 10-microsecond ping and times the echo. <a href="/how-it-works/">How it works</a> has the details.</dd>
+<dt><code>setMotors()</code></dt><dd>Sets the four driver inputs in one go.</dd>
+<dt><code>forward()</code> and friends</dt><dd>The four moves, each a different pattern of HIGH and LOW.</dd></dl>
+<h2>Numbers you can change</h2>
+<table><thead><tr><th>Name</th><th>Now</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>STOP_DISTANCE_CM</code></td><td>20</td><td>A bigger number makes it turn earlier. A smaller one lets it get closer.</td></tr>
+<tr><td><code>BACK_UP_MS</code></td><td>400</td><td>How long it reverses, in thousandths of a second.</td></tr>
+<tr><td><code>TURN_MS</code></td><td>450</td><td>A bigger number spins it further. How far 450 turns it depends on the floor and the battery.</td></tr></tbody></table>
+<script src="/assets/code.js"></script>
+<h2>Ideas for later</h2>
+<ul><li>Turn left some of the time instead of always right.</li><li>Slow the motors with PWM on the ENA and ENB pins, after you remove their caps and wire them.</li><li>Put a second sensor on a small servo so the car can look left and right.</li></ul>
+<div class="pn"><span><a href="/build/">&larr; Build guide</a></span><span><a href="/troubleshooting/">Troubleshooting &rarr;</a></span></div></article></div></div>
+<footer>Open source under the MIT licence. A personal project, shared as it is. Nobody has safety-tested it, so have someone experienced look over the wiring before you power it. <a href="https://github.com/anamolgaur/ESP32-collision-avoidance-car">Source on GitHub</a>.</footer>
+</body></html>
